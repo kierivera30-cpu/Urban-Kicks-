@@ -1,0 +1,262 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Urban Kicks Store</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <style>
+        *{
+            margin:0;
+            padding:0;
+            box-sizing:border-box;
+            font-family: Arial, sans-serif;
+        }
+
+        body{
+            background: linear-gradient(135deg,#141e30,#243b55);
+            color:white;
+        }
+
+        header{
+            text-align:center;
+            padding:30px;
+            font-size:30px;
+            font-weight:bold;
+            background:#0a0f1c;
+        }
+
+        .container{
+            display:flex;
+            justify-content:center;
+            gap:30px;
+            padding:40px;
+            flex-wrap:wrap;
+        }
+
+        .card{
+            background:#1f2a40;
+            width:280px;
+            border-radius:20px;
+            overflow:hidden;
+            box-shadow:0 10px 20px rgba(0,0,0,0.6);
+            transition:0.4s;
+        }
+
+        .card:hover{
+            transform:translateY(-10px);
+        }
+
+        .card img{
+            width:100%;
+            height:220px;
+            object-fit:cover;
+        }
+
+        .card-content{
+            padding:20px;
+            text-align:center;
+        }
+
+        .price{
+            color:#00ffcc;
+            font-size:20px;
+            margin:10px 0;
+        }
+
+        button{
+            padding:10px 20px;
+            border:none;
+            border-radius:25px;
+            background:linear-gradient(45deg,#00ffcc,#00b3ff);
+            color:black;
+            font-weight:bold;
+            cursor:pointer;
+            transition:0.3s;
+        }
+
+        button:hover{
+            transform:scale(1.1);
+        }
+
+        .order-section,
+        .about-section,
+        .contact-section{
+            padding:50px;
+            text-align:center;
+        }
+
+        .order-section{
+            background:#0f172a;
+        }
+
+        .about-section{
+            background:#1a2238;
+        }
+
+        .contact-section{
+            background:#0f172a;
+        }
+
+        input, select{
+            padding:10px;
+            margin:10px;
+            width:250px;
+            border:none;
+            border-radius:8px;
+        }
+
+        footer{
+            text-align:center;
+            padding:20px;
+            background:#0a0f1c;
+        }
+
+        h2{
+            margin-bottom:20px;
+        }
+
+        p{
+            line-height:1.6;
+        }
+
+        #message, #contactResponse{
+            margin-top:15px;
+            color:#00ffcc;
+        }
+    </style>
+</head>
+
+<body>
+
+<header>
+    URBAN KICKS 👟
+</header>
+
+<!-- PRODUCTS -->
+
+<div class="container">
+
+    <div class="card">
+        <img src="https://dynamic.zacdn.com/Hoh3rplEnbFASMgig_JqAZOcGqs=/filters:quality(70):format(webp)/https://static-ph.zacdn.com/p/world-balance-5957-4806043-1.jpg">
+        <div class="card-content">
+            <h2>Speed Runner</h2>
+            <p>Lightweight running shoes.</p>
+            <div class="price">$59</div>
+            <button onclick="selectProduct('Speed Runner - $59')">Order</button>
+        </div>
+    </div>
+
+    <div class="card">
+        <img src="https://static.nike.com/a/images/t_web_pdp_936_v2/f_auto,u_9ddf04c7-2a9a-4d76-add1-d15af8f0263d,c_scale,fl_relative,w_1.0,h_1.0,fl_layer_apply/af53d53d-561f-450a-a483-70a7ceee380f/W+NIKE+DUNK+LOW.png">
+        <div class="card-content">
+            <h2>Air Dunk</h2>
+            <p>High jump basketball shoes.</p>
+            <div class="price">$79</div>
+            <button onclick="selectProduct('Air Dunk - $79')">Order</button>
+        </div>
+    </div>
+
+    <div class="card">
+        <img src="https://www.skechers.in/on/demandware.static/-/Sites-skechers_india/default/dw5ed1d417/images/large/194880030445-1.jpg">
+        <div class="card-content">
+            <h2>Street Flex</h2>
+            <p>Comfortable casual sneakers.</p>
+            <div class="price">$49</div>
+            <button onclick="selectProduct('Street Flex - $49')">Order</button>
+        </div>
+    </div>
+
+</div>
+
+<!-- ORDER SECTION -->
+
+<div class="order-section">
+    <h2>Order Details</h2>
+    <p>Fill in your information below:</p>
+
+    <form onsubmit="placeOrder(event)">
+        <input type="text" id="name" placeholder="Full Name" required><br>
+        <input type="text" id="address" placeholder="Address" required><br>
+
+        <select id="product" required>
+            <option value="">Select Product</option>
+            <option>Speed Runner - $59</option>
+            <option>Air Dunk - $79</option>
+            <option>Street Flex - $49</option>
+        </select><br>
+
+        <input type="number" id="quantity" placeholder="Quantity" min="1" required><br>
+
+        <button type="submit">Place Order</button>
+    </form>
+
+    <h3 id="message"></h3>
+</div>
+
+<!-- ABOUT US -->
+
+<div class="about-section">
+    <h2>About Us</h2>
+    <p style="max-width:700px; margin:auto;">
+        Urban Kicks was created to bring stylish, comfortable, and affordable shoes to everyone.
+        We believe the right pair of shoes gives confidence and comfort every day.
+        Our mission is to provide high-quality sneakers for sports, casual wear, and street fashion.
+    </p>
+</div>
+
+<!-- CONTACT SECTION -->
+
+<div class="contact-section">
+    <h2>Contact Information</h2>
+
+    <p>Email: urbankicks@email.com</p>
+    <p>Phone: +63 912 345 6789</p>
+    <p>Address: Capitol Site, Philippines</p>
+
+    <br><br>
+
+    <h3>Send us a message</h3>
+
+    <form onsubmit="contactMessage(event)">
+        <input type="text" id="contactName" placeholder="Your Name" required><br>
+        <input type="email" id="contactEmail" placeholder="Your Email" required><br>
+        <input type="text" id="contactMsg" placeholder="Your Message" required><br>
+        <button type="submit">Send Message</button>
+    </form>
+
+    <h3 id="contactResponse"></h3>
+</div>
+
+<footer>
+    © 2026 Urban Kicks | All Rights Reserved
+</footer>
+
+<script>
+    function selectProduct(productName){
+        document.getElementById("product").value = productName;
+        window.scrollTo(0, document.body.scrollHeight);
+    }
+
+    function placeOrder(event){
+        event.preventDefault();
+
+        let name = document.getElementById("name").value;
+        let product = document.getElementById("product").value;
+        let quantity = document.getElementById("quantity").value;
+
+        document.getElementById("message").innerHTML =
+        "✅ Thank you " + name + "!<br>Your order for " + quantity + " pair(s) of " + product + " has been received.";
+    }
+
+    function contactMessage(event){
+        event.preventDefault();
+
+        let name = document.getElementById("contactName").value;
+
+        document.getElementById("contactResponse").innerHTML =
+        "✅ Thank you " + name + "! We received your message and will contact you soon.";
+    }
+</script>
+
+</body>
+</html>
